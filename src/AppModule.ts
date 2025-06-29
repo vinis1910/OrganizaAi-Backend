@@ -7,6 +7,7 @@ import { ReportsModule } from './reports/ReportsModule';
 import { TagsModule } from './tags/TagsModule';
 import { CategoriesModule } from './categories/CategoriesModule';
 import { Database } from './configs/DatabaseConfiguration';
+import { AuthModule } from './auth/AuthModules';
 
 @Module({
   imports: [
@@ -15,6 +16,7 @@ import { Database } from './configs/DatabaseConfiguration';
       envFilePath: '.env',
     }),
     Database,
+    AuthModule,
     UsersModule,
     FilesModule,
     TransactionsModule,
