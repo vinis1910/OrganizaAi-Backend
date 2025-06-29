@@ -1,0 +1,26 @@
+import { Module } from '@nestjs/common';
+import { ConfigModule } from '@nestjs/config';
+import { UsersModule } from './user/UsersModule';
+import { FilesModule } from './files/FilesModule';
+import { TransactionsModule } from './transactions/TransactionsModule';
+import { ReportsModule } from './reports/ReportsModule';
+import { TagsModule } from './tags/TagsModule';
+import { CategoriesModule } from './categories/CategoriesModule';
+import { Database } from './configs/DatabaseConfiguration';
+
+@Module({
+  imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+      envFilePath: '.env',
+    }),
+    Database,
+    UsersModule,
+    FilesModule,
+    TransactionsModule,
+    ReportsModule,
+    TagsModule,
+    CategoriesModule,
+  ],
+})
+export class AppModule {}
