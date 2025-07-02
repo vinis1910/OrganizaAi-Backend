@@ -1,24 +1,15 @@
-import {
-  Entity,
-  PrimaryGeneratedColumn,
-  Column,
-  ManyToOne,
-  ManyToMany,
-} from 'typeorm';
-import { TransactionEntity } from 'src/transactions/TransactionEntity';
-import { UserEntity } from 'src/user/UserEntity';
+import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, ManyToMany } from 'typeorm'
+import { UserEntity } from 'src/user/UserEntity'
+import { TransactionEntity } from 'src/transactions/TransactionEntity'
 
 @Entity('tags')
 export class TagEntity {
   @PrimaryGeneratedColumn()
-  id: number;
+  id: number
 
-  @Column()
-  name: string;
+  @Column({ name: 'name', type: 'varchar' })
+  name: string
 
-  @ManyToOne(() => UserEntity, (user) => user.tags, { onDelete: 'CASCADE' })
-  user: UserEntity;
-
-  @ManyToMany(() => TransactionEntity, (transaction) => transaction.tags)
-  transactions: TransactionEntity[];
+  @ManyToOne(() => TransactionEntity)
+  transaction: TransactionEntity
 }

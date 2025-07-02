@@ -1,34 +1,28 @@
-import { UserEntity } from 'src/user/UserEntity';
-import {
-  Entity,
-  PrimaryGeneratedColumn,
-  Column,
-  ManyToOne,
-  CreateDateColumn,
-} from 'typeorm';
+import { UserEntity } from 'src/user/UserEntity'
+import { Entity, PrimaryGeneratedColumn, Column, ManyToOne } from 'typeorm'
 
-export type ReportType = 'monthly' | 'annual' | 'tax';
+export type ReportType = 'monthly' | 'annual' | 'tax'
 
 @Entity('reports')
 export class ReportEntity {
   @PrimaryGeneratedColumn()
-  id: number;
+  id: number
 
-  @ManyToOne(() => UserEntity, (user) => user.reports, { onDelete: 'CASCADE' })
-  user: UserEntity;
+  @Column({ name: 'type', type: 'enum', enum: ['monthly', 'annual', 'tax'] })
+  type: ReportType
 
-  @Column({ type: 'enum', enum: ['monthly', 'annual', 'tax'] })
-  type: ReportType;
+  @Column({ name: 'period_start', type: 'time without time zone' })
+  periodStart: Date
 
-  @Column({ type: 'date' })
-  period_start: string;
+  @Column({ name: 'period_end', type: 'time without time zone' })
+  periodEnd: Date
 
-  @Column({ type: 'date' })
-  period_end: string;
+  @Column({ name: 'pdf_url', type: 'date', nullable: true })
+  pdfUrl: string
 
-  @Column({ nullable: true })
-  pdf_url: string;
+  @Column({ name: 'created_at', type: 'date', nullable: true })
+  createdAt: Date
 
-  @CreateDateColumn()
-  created_at: Date;
+  @ManyToOne(() => UserEntity, (user) => user.reports)
+  user: UserEntity
 }

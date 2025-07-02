@@ -1,45 +1,34 @@
-import { FileEntity } from 'src/files/FileEntity';
-import { ReportEntity } from 'src/reports/ReportEntity';
-import { TagEntity } from 'src/tags/TagEntity';
-import { TransactionEntity } from 'src/transactions/TransactionEntity';
-import {
-  Entity,
-  PrimaryGeneratedColumn,
-  Column,
-  OneToMany,
-  CreateDateColumn,
-  UpdateDateColumn,
-} from 'typeorm';
+import { FileEntity } from 'src/files/FileEntity'
+import { ReportEntity } from 'src/reports/ReportEntity'
+import { TransactionEntity } from 'src/transactions/TransactionEntity'
+import { Entity, PrimaryGeneratedColumn, Column, OneToMany } from 'typeorm'
 
 @Entity('users')
 export class UserEntity {
   @PrimaryGeneratedColumn()
-  id: number;
+  id: number
 
-  @Column()
-  name: string;
+  @Column({ name: 'name', type: 'varchar' })
+  name: string
 
-  @Column({ unique: true })
-  email: string;
+  @Column({ name: 'email', type: 'varchar', unique: true })
+  email: string
 
-  @Column()
-  password_hash: string;
+  @Column({ name: 'password', type: 'varchar' })
+  password: string
 
-  @CreateDateColumn()
-  created_at: Date;
+  @Column({ name: 'created_at', type: 'varchar' })
+  createdAt: Date
 
-  @UpdateDateColumn()
-  updated_at: Date;
+  @Column({ name: 'updated_at', type: 'varchar' })
+  updatedAt: Date
 
   @OneToMany(() => TransactionEntity, (t) => t.user)
-  transactions: TransactionEntity[];
+  transactions: Array<TransactionEntity>
 
   @OneToMany(() => FileEntity, (f) => f.user)
-  files: FileEntity[];
+  files: Array<FileEntity>
 
   @OneToMany(() => ReportEntity, (r) => r.user)
-  reports: ReportEntity[];
-
-  @OneToMany(() => TagEntity, (tag) => tag.user)
-  tags: TagEntity[];
+  reports: Array<ReportEntity>
 }

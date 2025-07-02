@@ -1,6 +1,6 @@
-import { DynamicModule } from '@nestjs/common';
-import { TypeOrmModule } from '@nestjs/typeorm';
-import ENVIRONMENT from './EnvironmentConfiguration';
+import { DynamicModule } from '@nestjs/common'
+import { TypeOrmModule } from '@nestjs/typeorm'
+import ENVIRONMENT from './EnvironmentConfiguration'
 
 export const Database: DynamicModule = TypeOrmModule.forRootAsync({
   useFactory: async () => ({
@@ -18,4 +18,4 @@ export const Database: DynamicModule = TypeOrmModule.forRootAsync({
     },
     synchronize: false,
   }),
-});
+})

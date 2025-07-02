@@ -1,71 +1,53 @@
-import {
-  Entity,
-  PrimaryGeneratedColumn,
-  Column,
-  ManyToOne,
-  CreateDateColumn,
-  UpdateDateColumn,
-  ManyToMany,
-  JoinTable,
-} from 'typeorm';
-import { TagEntity } from 'src/tags/TagEntity';
-import { CategoryEntity } from 'src/categories/CategoryEntity';
-import { UserEntity } from 'src/user/UserEntity';
+import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, OneToMany } from 'typeorm'
+import { CategoryEntity } from 'src/categories/CategoryEntity'
+import { UserEntity } from 'src/user/UserEntity'
+import { TagEntity } from 'src/tags/TagEntity'
 
-export type TransactionType = 'income' | 'expense';
-export type TransactionSource = 'manual' | 'image' | 'audio' | 'ocr';
+export type TransactionType = 'income' | 'expense'
+export type TransactionSource = 'manual' | 'image' | 'audio'
 
 @Entity('transactions')
 export class TransactionEntity {
   @PrimaryGeneratedColumn()
-  id: number;
+  id: number
 
-  @ManyToOne(() => UserEntity, (user) => user.transactions, {
-    onDelete: 'CASCADE',
-  })
-  user: UserEntity;
+  @Column({ name: 'amount', type: 'numeric' })
+  amount: number
 
-  @ManyToOne(() => CategoryEntity, (category) => category.transactions, {
-    onDelete: 'SET NULL',
-  })
-  category: CategoryEntity;
+  @Column({ name: 'description', type: 'varchar' })
+  description: string
 
-  @Column('numeric')
-  amount: number;
+  @Column({ name: 'date', type: 'time without time zone' })
+  date: Date
 
-  @Column({ nullable: true })
-  description: string;
+  @Column({ name: 'type', type: 'varchar' })
+  type: TransactionType
 
-  @Column({ type: 'date' })
-  date: string;
-
-  @Column({ type: 'enum', enum: ['income', 'expense'] })
-  type: TransactionType;
-
-  @Column({ default: false })
-  is_deductible: boolean;
+  @Column({ name: 'is_deductible', type: 'boolean' })
+  isDeductible: boolean
 
   @Column({
     type: 'enum',
-    enum: ['manual', 'image', 'audio', 'ocr'],
+    enum: ['manual', 'image', 'audio'],
     default: 'manual',
   })
-  source: TransactionSource;
+  source: TransactionSource
 
-  @Column({ nullable: true })
-  receipt_url: string;
+  @Column({ name: 'receipt_url', type: 'varchar' })
+  receiptUrl: string
 
-  @CreateDateColumn()
-  created_at: Date;
+  @Column({ name: 'created_at', type: 'time without time zone' })
+  createdAt: Date
 
-  @UpdateDateColumn()
-  updated_at: Date;
+  @Column({ name: 'updated_at', type: 'time without time zone' })
+  updatedAt: Date
 
-  @ManyToMany(() => TagEntity, (tag) => tag.transactions, { cascade: true })
-  @JoinTable({
-    name: 'transaction_tags',
-    joinColumn: { name: 'transaction_id' },
-    inverseJoinColumn: { name: 'tag_id' },
-  })
-  tags: TagEntity[];
+  @ManyToOne(() => CategoryEntity, (category) => category.transactions)
+  category: CategoryEntity
+
+  @OneToMany(() => TagEntity, (tag) => tag.transaction)
+  tags: Array<TagEntity>
+
+  @ManyToOne(() => UserEntity, (user) => user.transactions)
+  user: UserEntity
 }
