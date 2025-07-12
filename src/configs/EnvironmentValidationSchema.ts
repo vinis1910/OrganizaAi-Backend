@@ -8,4 +8,5 @@ export const envValidationSchema = Joi.object({
   DB_NAME: Joi.string().required(),
   JWT_SECRET: Joi.string().required(),
   OPENAI_API_KEY: Joi.string().required(),
+  PORT: Joi.number().required(),
 })

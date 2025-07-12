@@ -1,22 +1,43 @@
-import { Body, Controller, HttpException, HttpStatus, InternalServerErrorException, Post } from '@nestjs/common'
+import { Body, Controller, Delete, HttpStatus, InternalServerErrorException, Param, Patch, Post, UseGuards } from '@nestjs/common'
 import { ResponseDTO } from 'src/shared/ReponseDTO'
 import { CreateUserDTO } from './dtos/CreateUserDTO'
 import { UsersService } from './UsersService'
+import { UpdateUserDTO } from './dtos/UpdateUserDTO'
+import { JwtAuthGuard } from 'src/auth/guards/JWTAuthGuard'
 
 @Controller('user')
 export class UsersController {
   constructor(private readonly userService: UsersService) {}
+
   @Post()
   async create(@Body() createPatientDTO: CreateUserDTO): Promise<ResponseDTO> {
     try {
-      const patient = await this.userService.createUser(createPatientDTO)
-      return new ResponseDTO(HttpStatus.CREATED, 'Paciente criado', patient)
+      const user = await this.userService.create(createPatientDTO)
+      return new ResponseDTO(HttpStatus.CREATED, 'Usúario criado', user)
     } catch (error) {
-      if (error instanceof HttpException) throw error
-      if (error instanceof Error) {
-        throw new InternalServerErrorException(error.message, 'Erro inesperado')
-      }
-      throw new InternalServerErrorException('Erro inesperado')
+      throw new InternalServerErrorException(`Erro inesperado: ${error}`)
+    }
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Patch()
+  async update(@Body() createPatientDTO: UpdateUserDTO): Promise<ResponseDTO> {
+    try {
+      const user = await this.userService.update(createPatientDTO)
+      return new ResponseDTO(HttpStatus.CREATED, 'Usúario atualizado', user)
+    } catch (error) {
+      throw new InternalServerErrorException(`Erro inesperado: ${error}`)
+    }
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Delete(':id')
+  async delete(@Param('id') userId: string): Promise<ResponseDTO> {
+    try {
+      const user = await this.userService.delete(+userId)
+      return new ResponseDTO(HttpStatus.CREATED, 'Usúario deletado', user)
+    } catch (error) {
+      throw new InternalServerErrorException(`Erro inesperado: ${error}`)
     }
   }
 }

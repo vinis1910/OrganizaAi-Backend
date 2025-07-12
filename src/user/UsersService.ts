@@ -4,6 +4,7 @@ import { UserEntity } from './UserEntity'
 import { InjectRepository } from '@nestjs/typeorm'
 import { CreateUserDTO } from './dtos/CreateUserDTO'
 import * as bcrypt from 'bcryptjs'
+import { UpdateUserDTO } from './dtos/UpdateUserDTO'
 
 @Injectable()
 export class UsersService {
@@ -12,11 +13,43 @@ export class UsersService {
     private readonly userRepository: Repository<UserEntity>,
   ) {}
 
-  async createUser(createUserDTO: CreateUserDTO): Promise<UserEntity> {
+  async create(createUserDTO: CreateUserDTO): Promise<{ message: string; data: any }> {
     const user = await this.userRepository.findOneBy({ email: createUserDTO.email })
     if (user) throw new BadRequestException(`Usuário ja cadastrado com email=${createUserDTO.email}.`)
-    const encryptedPassword = await this.encryptPassword(createUserDTO.password)
-    return await this.userRepository.save({ email: createUserDTO.email, password: encryptedPassword })
+
+    const encryptedPassword = await this.encryptPassword(createUserDTO.password!)
+    await this.userRepository.save({ email: createUserDTO.email, password: encryptedPassword, name: createUserDTO.name })
+
+    return {
+      message: `Usuário criado com sucesso.`,
+      data: createUserDTO.email,
+    }
+  }
+
+  async update(updateUserDTO: UpdateUserDTO): Promise<{ message: string; data: string }> {
+    const user = await this.userRepository.findOneBy({ email: updateUserDTO.email })
+    if (!user) throw new BadRequestException(`Usuário com email=${updateUserDTO.email} não existente.`)
+
+    if (updateUserDTO.password) updateUserDTO.password = await this.encryptPassword(updateUserDTO.password)
+
+    const updatedUser = this.userRepository.merge(user, updateUserDTO)
+    await this.userRepository.save(updatedUser)
+
+    return {
+      message: `Usuário atualizado com sucesso.`,
+      data: updatedUser.email,
+    }
+  }
+
+  async delete(userId: number): Promise<{ message: string; data: string }> {
+    const user = await this.userRepository.findOneBy({ id: userId })
+    if (!user) throw new BadRequestException(`Usuário com id=${userId} não existente.`)
+
+    await this.userRepository.update(user.id, { isDeleted: true, updatedAt: new Date() })
+    return {
+      message: `Usuário deletado com sucesso.`,
+      data: user.email,
+    }
   }
 
   private async encryptPassword(password: string): Promise<string> {

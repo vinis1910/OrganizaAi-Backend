@@ -17,6 +17,9 @@ export class UserEntity {
   @Column({ name: 'password', type: 'varchar' })
   password: string
 
+  @Column({ name: 'is_deleted', type: 'boolean' })
+  isDeleted: boolean
+
   @Column({ name: 'created_at', type: 'varchar' })
   createdAt: Date
 
