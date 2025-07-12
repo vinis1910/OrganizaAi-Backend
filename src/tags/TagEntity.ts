@@ -1,4 +1,4 @@
-import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, ManyToMany } from 'typeorm'
+import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, JoinColumn, JoinTable, ManyToMany } from 'typeorm'
 import { UserEntity } from 'src/user/UserEntity'
 import { TransactionEntity } from 'src/transactions/TransactionEntity'
 
@@ -10,6 +10,18 @@ export class TagEntity {
   @Column({ name: 'name', type: 'varchar' })
   name: string
 
-  @ManyToOne(() => TransactionEntity)
-  transaction: TransactionEntity
+  @Column({ name: 'user_id', type: 'integer' })
+  userId: number
+
+  @ManyToMany(() => TransactionEntity, (t) => t.tags, { cascade: true })
+  @JoinTable({
+    name: 'transaction_tags',
+    joinColumn: { name: 'tag_id' },
+    inverseJoinColumn: { name: 'transaction_id' },
+  })
+  transactions: Array<TransactionEntity>
+
+  @ManyToOne(() => UserEntity, (t) => t.categories)
+  @JoinColumn({ name: 'user_id' })
+  user: UserEntity
 }

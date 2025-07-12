@@ -1,6 +1,7 @@
 import { CategoryEntity } from 'src/categories/CategoryEntity'
 import { FileEntity } from 'src/files/FileEntity'
 import { ReportEntity } from 'src/reports/ReportEntity'
+import { TagEntity } from 'src/tags/TagEntity'
 import { TransactionEntity } from 'src/transactions/TransactionEntity'
 import { Entity, PrimaryGeneratedColumn, Column, OneToMany } from 'typeorm'
 
@@ -38,6 +39,9 @@ export class UserEntity {
 
   @OneToMany(() => CategoryEntity, (category) => category.user)
   categories: Array<CategoryEntity>
+
+  @OneToMany(() => TagEntity, (tag) => tag.user)
+  tags: Array<TagEntity>
 
   @OneToMany(() => ReportEntity, (r) => r.user)
   reports: Array<ReportEntity>

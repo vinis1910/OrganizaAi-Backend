@@ -1,5 +1,4 @@
-import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, OneToMany } from 'typeorm'
-import { CategoryEntity } from 'src/categories/CategoryEntity'
+import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, ManyToMany } from 'typeorm'
 import { UserEntity } from 'src/user/UserEntity'
 import { TagEntity } from 'src/tags/TagEntity'
 
@@ -42,10 +41,7 @@ export class TransactionEntity {
   @Column({ name: 'updated_at', type: 'time without time zone' })
   updatedAt: Date
 
-  @ManyToOne(() => CategoryEntity, (category) => category.transactions)
-  category: CategoryEntity
-
-  @OneToMany(() => TagEntity, (tag) => tag.transaction)
+  @ManyToMany(() => TagEntity, (tag) => tag.transactions)
   tags: Array<TagEntity>
 
   @ManyToOne(() => UserEntity, (user) => user.transactions)
