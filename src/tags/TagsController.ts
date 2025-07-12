@@ -23,7 +23,7 @@ export class TagsController {
   async getAll(@Param('id') userId: string): Promise<ResponseDTO> {
     try {
       const tags = await this.tagService.getAll(+userId)
-      return new ResponseDTO(HttpStatus.CREATED, 'Tags recuperadas com sucesso.', tags)
+      return new ResponseDTO(HttpStatus.OK, 'Tags recuperadas com sucesso.', tags)
     } catch (error) {
       throw new InternalServerErrorException(`Erro inesperado: ${error}`)
     }
@@ -33,7 +33,7 @@ export class TagsController {
   async delete(@Param('id') tagId: string): Promise<ResponseDTO> {
     try {
       const tags = await this.tagService.delete(+tagId)
-      return new ResponseDTO(HttpStatus.CREATED, 'Tags recuperadas com sucesso.', tags)
+      return new ResponseDTO(HttpStatus.OK, 'Tags deletadas com sucesso.', tags)
     } catch (error) {
       throw new InternalServerErrorException(`Erro inesperado: ${error}`)
     }

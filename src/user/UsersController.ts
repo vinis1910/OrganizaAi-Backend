@@ -24,7 +24,7 @@ export class UsersController {
   async update(@Body() updateUserDTO: UpdateUserDTO): Promise<ResponseDTO> {
     try {
       const user = await this.userService.update(updateUserDTO)
-      return new ResponseDTO(HttpStatus.CREATED, 'Usúario atualizado', user)
+      return new ResponseDTO(HttpStatus.OK, 'Usúario atualizado', user)
     } catch (error) {
       throw new InternalServerErrorException(`Erro inesperado: ${error}`)
     }
@@ -35,7 +35,7 @@ export class UsersController {
   async delete(@Param('id') userId: string): Promise<ResponseDTO> {
     try {
       const user = await this.userService.delete(+userId)
-      return new ResponseDTO(HttpStatus.CREATED, 'Usúario deletado', user)
+      return new ResponseDTO(HttpStatus.OK, 'Usúario deletado', user)
     } catch (error) {
       throw new InternalServerErrorException(`Erro inesperado: ${error}`)
     }
