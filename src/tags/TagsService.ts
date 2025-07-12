@@ -38,9 +38,33 @@ export class TagsService {
     if (newTags.length > 0) await this.tagRepository.save(newTags)
 
     return {
-      message: `Categorias processadas.`,
+      message: `Tags processadas.`,
       created: newTags.map((c) => c.name),
       alreadyExists: existingTags,
+    }
+  }
+
+  async getAll(userId: number) {
+    const user = await this.userRepository.findOne({
+      where: { id: userId, isDeleted: false },
+      relations: ['tags'],
+    })
+    if (!user) throw new BadRequestException(`Usuário com id=${userId} não existente.`)
+
+    return {
+      message: `Tags recuperadas.`,
+      data: user.tags,
+    }
+  }
+
+  async delete(tagId: number) {
+    const tag = await this.tagRepository.findOneBy({ id: tagId })
+    if (!tag) throw new BadRequestException(`Tag com id=${tagId} não existente.`)
+    await this.tagRepository.delete({ id: tagId })
+
+    return {
+      message: `Tag deletada com sucesso.`,
+      data: tagId,
     }
   }
 }
