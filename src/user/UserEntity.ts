@@ -1,3 +1,4 @@
+import { CategoryEntity } from 'src/categories/CategoryEntity'
 import { FileEntity } from 'src/files/FileEntity'
 import { ReportEntity } from 'src/reports/ReportEntity'
 import { TransactionEntity } from 'src/transactions/TransactionEntity'
@@ -26,7 +27,7 @@ export class UserEntity {
   @Column({ name: 'updated_at', type: 'varchar' })
   updatedAt: Date
 
-  @Column({ name: 'refresh_token', nullable: true })
+  @Column({ name: 'refresh_token', type: 'varchar', nullable: true })
   hashedRefreshToken?: string | null
 
   @OneToMany(() => TransactionEntity, (t) => t.user)
@@ -34,6 +35,9 @@ export class UserEntity {
 
   @OneToMany(() => FileEntity, (f) => f.user)
   files: Array<FileEntity>
+
+  @OneToMany(() => CategoryEntity, (category) => category.user)
+  categories: Array<CategoryEntity>
 
   @OneToMany(() => ReportEntity, (r) => r.user)
   reports: Array<ReportEntity>

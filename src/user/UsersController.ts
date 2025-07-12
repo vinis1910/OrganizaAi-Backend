@@ -10,9 +10,9 @@ export class UsersController {
   constructor(private readonly userService: UsersService) {}
 
   @Post()
-  async create(@Body() createPatientDTO: CreateUserDTO): Promise<ResponseDTO> {
+  async create(@Body() createUserDTO: CreateUserDTO): Promise<ResponseDTO> {
     try {
-      const user = await this.userService.create(createPatientDTO)
+      const user = await this.userService.create(createUserDTO)
       return new ResponseDTO(HttpStatus.CREATED, 'Usúario criado', user)
     } catch (error) {
       throw new InternalServerErrorException(`Erro inesperado: ${error}`)
@@ -21,9 +21,9 @@ export class UsersController {
 
   @UseGuards(JwtAuthGuard)
   @Patch()
-  async update(@Body() createPatientDTO: UpdateUserDTO): Promise<ResponseDTO> {
+  async update(@Body() updateUserDTO: UpdateUserDTO): Promise<ResponseDTO> {
     try {
-      const user = await this.userService.update(createPatientDTO)
+      const user = await this.userService.update(updateUserDTO)
       return new ResponseDTO(HttpStatus.CREATED, 'Usúario atualizado', user)
     } catch (error) {
       throw new InternalServerErrorException(`Erro inesperado: ${error}`)
