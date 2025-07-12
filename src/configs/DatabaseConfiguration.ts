@@ -17,5 +17,7 @@ export const Database: DynamicModule = TypeOrmModule.forRootAsync({
       rejectUnauthorized: false,
     },
     synchronize: false,
+    logging: true,
+    logger: 'advanced-console',
   }),
 })

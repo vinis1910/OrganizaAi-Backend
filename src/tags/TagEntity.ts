@@ -13,12 +13,7 @@ export class TagEntity {
   @Column({ name: 'user_id', type: 'integer' })
   userId: number
 
-  @ManyToMany(() => TransactionEntity, (t) => t.tags, { cascade: true })
-  @JoinTable({
-    name: 'transaction_tags',
-    joinColumn: { name: 'tag_id' },
-    inverseJoinColumn: { name: 'transaction_id' },
-  })
+  @ManyToMany(() => TransactionEntity, (transaction) => transaction.tags)
   transactions: Array<TransactionEntity>
 
   @ManyToOne(() => UserEntity, (t) => t.categories)

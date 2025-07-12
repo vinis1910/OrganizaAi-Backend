@@ -19,4 +19,7 @@ export class CategoryEntity {
   @ManyToOne(() => UserEntity, (t) => t.categories)
   @JoinColumn({ name: 'user_id' })
   user: UserEntity
+
+  @OneToMany(() => TransactionEntity, (t) => t.category)
+  transactions: TransactionEntity[]
 }

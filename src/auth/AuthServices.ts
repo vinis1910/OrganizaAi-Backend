@@ -6,7 +6,7 @@ import { UserEntity } from 'src/user/UserEntity'
 import { UsersService } from 'src/user/UsersService'
 import { Repository } from 'typeorm'
 
-const ACCESS_TTL = '15m'
+const ACCESS_TTL = '12h'
 const REFRESH_TTL = '7d'
 
 @Injectable()

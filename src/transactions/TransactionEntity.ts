@@ -1,6 +1,7 @@
-import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, ManyToMany } from 'typeorm'
+import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, ManyToMany, OneToMany, JoinColumn, JoinTable } from 'typeorm'
 import { UserEntity } from 'src/user/UserEntity'
 import { TagEntity } from 'src/tags/TagEntity'
+import { CategoryEntity } from 'src/categories/CategoryEntity'
 
 export type TransactionType = 'income' | 'expense'
 export type TransactionSource = 'manual' | 'image' | 'audio'
@@ -41,9 +42,31 @@ export class TransactionEntity {
   @Column({ name: 'updated_at', type: 'time without time zone' })
   updatedAt: Date
 
-  @ManyToMany(() => TagEntity, (tag) => tag.transactions)
-  tags: Array<TagEntity>
+  @Column({ name: 'category_id', type: 'integer' })
+  categoryId: number
+
+  @Column({ name: 'user_id', type: 'integer' })
+  userId: number
+
+  @ManyToOne(() => CategoryEntity, (c) => c.transactions, { nullable: false })
+  @JoinColumn({ name: 'category_id' })
+  category: CategoryEntity
+
+  @ManyToMany(() => TagEntity, (tag) => tag.transactions, { cascade: true })
+  @JoinTable({
+    name: 'transaction_tags',
+    joinColumn: {
+      name: 'transaction_id',
+      referencedColumnName: 'id',
+    },
+    inverseJoinColumn: {
+      name: 'tag_id',
+      referencedColumnName: 'id',
+    },
+  })
+  tags: TagEntity[]
 
   @ManyToOne(() => UserEntity, (user) => user.transactions)
+  @JoinColumn({ name: 'user_id' })
   user: UserEntity
 }
