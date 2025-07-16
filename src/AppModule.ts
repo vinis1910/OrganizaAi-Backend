@@ -8,6 +8,7 @@ import { TagsModule } from './tags/TagsModule'
 import { CategoriesModule } from './categories/CategoriesModule'
 import { Database } from './configs/DatabaseConfiguration'
 import { AuthModule } from './auth/AuthModules'
+import { WhatsappModule } from './whatsapp/WhatsappModule'
 
 @Module({
   imports: [
@@ -23,6 +24,7 @@ import { AuthModule } from './auth/AuthModules'
     ReportsModule,
     TagsModule,
     CategoriesModule,
+    WhatsappModule
   ],
 })
 export class AppModule {}

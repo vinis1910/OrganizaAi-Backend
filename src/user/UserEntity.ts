@@ -31,6 +31,9 @@ export class UserEntity {
   @Column({ name: 'refresh_token', type: 'varchar', nullable: true })
   hashedRefreshToken?: string | null
 
+  @Column({ name: 'phone', type: 'varchar', unique: true })
+  phone: string
+
   @OneToMany(() => TransactionEntity, (t) => t.user)
   transactions: Array<TransactionEntity>
 
