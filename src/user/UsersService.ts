@@ -14,11 +14,12 @@ export class UsersService {
   ) {}
 
   async create(createUserDTO: CreateUserDTO): Promise<{ message: string; data: any }> {
+    createUserDTO.email = createUserDTO.email.toLocaleLowerCase()
     const user = await this.userRepository.findOneBy({ email: createUserDTO.email })
     if (user) throw new BadRequestException(`Usuário ja cadastrado com email=${createUserDTO.email}.`)
 
     const encryptedPassword = await this.encryptPassword(createUserDTO.password!)
-    await this.userRepository.save({ email: createUserDTO.email, password: encryptedPassword, name: createUserDTO.name })
+    await this.userRepository.save({ email: createUserDTO.email, password: encryptedPassword, name: createUserDTO.name, phone: createUserDTO.phone })
 
     return {
       message: `Usuário criado com sucesso.`,

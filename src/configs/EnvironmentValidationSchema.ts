@@ -9,4 +9,7 @@ export const envValidationSchema = Joi.object({
   JWT_SECRET: Joi.string().required(),
   OPENAI_API_KEY: Joi.string().required(),
   PORT: Joi.number().required(),
+  WHATSAPP_API_URL: Joi.string().required(),
+  WHATSAPP_INSTANCE: Joi.string().required(),
+  WHATSAPP_API_KEY: Joi.string().required(),
 })

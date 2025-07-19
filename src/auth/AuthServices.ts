@@ -25,8 +25,8 @@ export class AuthService {
   }
 
   async login(user: { id: string; email: string }) {
+    user.email = user.email.toLocaleLowerCase()
     const payload = { sub: user.id, email: user.email }
-
     const accessToken = this.jwtService.sign(payload, { expiresIn: ACCESS_TTL })
     const refreshToken = this.jwtService.sign(payload, { expiresIn: REFRESH_TTL })
 

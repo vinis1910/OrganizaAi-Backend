@@ -10,4 +10,7 @@ export class CreateUserDTO {
 
   @IsString()
   name: string
+
+  @IsString()
+  phone: string
 }
