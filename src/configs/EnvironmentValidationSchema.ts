@@ -12,4 +12,5 @@ export const envValidationSchema = Joi.object({
   WHATSAPP_API_URL: Joi.string().required(),
   WHATSAPP_INSTANCE: Joi.string().required(),
   WHATSAPP_API_KEY: Joi.string().required(),
+  RABBITMQ_URL: Joi.string().required()
 })

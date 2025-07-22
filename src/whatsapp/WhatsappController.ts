@@ -1,4 +1,4 @@
-import { Body, Controller, HttpCode, Logger, Post } from '@nestjs/common'
+import { Body, Controller, HttpCode, Logger, Post, UsePipes, ValidationPipe } from '@nestjs/common'
 import { WhatsappService } from './WhatsappService'
 import { ReceiveWhatsappMessageDTO } from './dtos/ReceiveWhatsappMessageDTO'
 import { SendWhatsappMessageDTO } from './dtos/SendWhatsappMessageDTO'
@@ -11,13 +11,9 @@ export class WhatsappController {
 
   @Post('webhook')
   @HttpCode(200)
+  @UsePipes(new ValidationPipe({ transform: true }))
   async receiveWebhook(@Body() body: ReceiveWhatsappMessageDTO): Promise<void> {
     this.logger.log('📩 Webhook recebido:', JSON.stringify(body, null, 2))
-
-    if (!body?.data?.message?.conversation) {
-      this.logger.warn('⚠️ Webhook recebido sem conteúdo de mensagem')
-      return
-    }
 
     await this.whatsappService.handleIncomingMessage(body)
   }
